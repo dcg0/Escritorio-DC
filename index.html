@@ -135,6 +135,11 @@
             text-shadow: 0 1px 3px rgba(0,0,0,0.8);
         }
         .mobile-icon .icon-box { font-size: 32px; margin-bottom: 4px; }
+        .mobile-grid .mobile-icon .icon-box img {
+            display: block; width: 46px; height: 46px; object-fit: contain;
+            padding: 2px; border: 1px solid rgba(255,255,255,0.75); border-radius: 50%;
+            background: rgba(255,255,255,0.92); box-shadow: 0 2px 8px rgba(0,0,0,0.45);
+        }
         .mobile-dock {
             position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%);
             background: rgba(255,255,255,0.15); backdrop-filter: blur(20px);
@@ -289,30 +294,30 @@
 
         <!-- Cuadrícula de apps -->
         <div class="mobile-grid">
-            <div class="mobile-icon"><a href="https://dcg0.github.io/El-laboratorio/" target="_blank"><div class="icon-box">🏠</div><span>Laboratorio</span></a></div>
-            <div class="mobile-icon"><a href="#"><div class="icon-box">💻</div><span>DC Linux</span></a></div>
-            <div class="mobile-icon"><a href="#"><div class="icon-box">📊</div><span>TunerStudio</span></a></div>
-            <div class="mobile-icon"><a href="#"><div class="icon-box">🔍</div><span>Scanner</span></a></div>
+            <div class="mobile-icon"><a href="https://dcg0.github.io/El-laboratorio/" target="_blank" rel="noopener noreferrer"><div class="icon-box"><img src="assets/mobile-icons/icono.png" alt="Logo de El laboratorio" width="46" height="46" loading="lazy" decoding="async"></div><span>Laboratorio</span></a></div>
+            <div class="mobile-icon"><a href="https://debians4.github.io/DC-LINUXOS/" target="_blank" rel="noopener noreferrer"><div class="icon-box"><img src="assets/mobile-icons/catorceavo.png" alt="Logo de DC Linux" width="46" height="46" loading="lazy" decoding="async"></div><span>DC Linux</span></a></div>
+            <div class="mobile-icon"><a href="https://dcg0.github.io/El-laboratorio/dctunerstudio0/" target="_blank" rel="noopener noreferrer"><div class="icon-box"><img src="assets/mobile-icons/logo.png" alt="Logo de DCTunerStudio" width="46" height="46" loading="lazy" decoding="async"></div><span>TunerStudio</span></a></div>
+            <div class="mobile-icon"><a href="https://dcg0.github.io/El-laboratorio/dcscanner.html" target="_blank" rel="noopener noreferrer"><div class="icon-box"><img src="assets/mobile-icons/16.png" alt="Logo de DCScanner" width="46" height="46" loading="lazy" decoding="async"></div><span>Scanner</span></a></div>
 
-            <div class="mobile-icon"><a href="#"><div class="icon-box">🔌</div><span>ELM327</span></a></div>
-            <div class="mobile-icon"><a href="#"><div class="icon-box">🔴</div><span>Studio Red</span></a></div>
-            <div class="mobile-icon"><a href="#"><div class="icon-box">🔵</div><span>Studio Blue</span></a></div>
-            <div class="mobile-icon"><a href="#"><div class="icon-box">🏭</div><span>ROJO</span></a></div>
+            <div class="mobile-icon"><a href="https://dcg0.github.io/El-laboratorio/dcelm327.html" target="_blank" rel="noopener noreferrer"><div class="icon-box"><img src="assets/mobile-icons/app-03.png" alt="Logo de DC-ELM327" width="46" height="46" loading="lazy" decoding="async"></div><span>ELM327</span></a></div>
+            <div class="mobile-icon"><a href="https://dcg0.github.io/El-laboratorio/dctuner-red-edition.html" target="_blank" rel="noopener noreferrer"><div class="icon-box"><img src="assets/mobile-icons/treceavo.png" alt="Logo de DC Studio Red" width="46" height="46" loading="lazy" decoding="async"></div><span>Studio Red</span></a></div>
+            <div class="mobile-icon"><a href="https://dcg0.github.io/DC-tuner-studio-site/" target="_blank" rel="noopener noreferrer"><div class="icon-box"><img src="assets/mobile-icons/dc-tuner-site-icon.webp" alt="Logo de DC Studio Blue" width="46" height="46" loading="lazy" decoding="async"></div><span>Studio Blue</span></a></div>
+            <div class="mobile-icon"><a href="https://rojo-taller.github.io/ROJO/" target="_blank" rel="noopener noreferrer"><div class="icon-box"><img src="assets/mobile-icons/rojo-logo-drive.png" alt="Logo de ROJO Taller" width="46" height="46" loading="lazy" decoding="async"></div><span>ROJO</span></a></div>
 
-            <div class="mobile-icon"><a href="#"><div class="icon-box">⚙️</div><span>SIDC</span></a></div>
-            <div class="mobile-icon"><a href="#"><div class="icon-box">⚡</div><span>AlternaDC</span></a></div>
-            <div class="mobile-icon"><a href="#"><div class="icon-box">🛰️</div><span>DCSGPS</span></a></div>
-            <div class="mobile-icon"><a href="#"><div class="icon-box">🤖</div><span>ESP32</span></a></div>
+            <div class="mobile-icon"><a href="https://suministrosintegralesdc.github.io/SolucionesintegralesDC/" target="_blank" rel="noopener noreferrer"><div class="icon-box"><img src="assets/mobile-icons/sidc-logo-corporativo.jpg" alt="Logo de S.I.D.C." width="46" height="46" loading="lazy" decoding="async"></div><span>SIDC</span></a></div>
+            <div class="mobile-icon"><a href="https://dcg0.github.io/El-laboratorio/alternadc.html" target="_blank" rel="noopener noreferrer"><div class="icon-box"><img src="assets/mobile-icons/portada_alternadc.jpg" alt="Logo de AlternaDC" width="46" height="46" loading="lazy" decoding="async"></div><span>AlternaDC</span></a></div>
+            <div class="mobile-icon"><a href="https://dcg0.github.io/El-laboratorio/dcsgps.html" target="_blank" rel="noopener noreferrer"><div class="icon-box"><img src="assets/mobile-icons/noveno.png" alt="Logo de DCSGPS" width="46" height="46" loading="lazy" decoding="async"></div><span>DCSGPS</span></a></div>
+            <div class="mobile-icon"><a href="https://dcg0.github.io/El-laboratorio/dcesp32.html" target="_blank" rel="noopener noreferrer"><div class="icon-box"><img src="assets/mobile-icons/dcesp32-logo.webp" alt="Logo de DCESP32" width="46" height="46" loading="lazy" decoding="async"></div><span>ESP32</span></a></div>
 
-            <div class="mobile-icon"><a href="#"><div class="icon-box">📋</div><span>DCAdmin</span></a></div>
-            <div class="mobile-icon"><a href="#"><div class="icon-box">☁️</div><span>SuperRASP</span></a></div>
-            <div class="mobile-icon"><a href="#"><div class="icon-box">💬</div><span>DCBot</span></a></div>
-            <div class="mobile-icon"><a href="#"><div class="icon-box">🏗️</div><span>DCos</span></a></div>
+            <div class="mobile-icon"><a href="https://dcg0.github.io/El-laboratorio/admin.html" target="_blank" rel="noopener noreferrer"><div class="icon-box"><img src="assets/mobile-icons/dcadmin-card-user.png" alt="Logo de DCAdmin" width="46" height="46" loading="lazy" decoding="async"></div><span>DCAdmin</span></a></div>
+            <div class="mobile-icon"><a href="https://dcg0.github.io/El-laboratorio/superrasp.html" target="_blank" rel="noopener noreferrer"><div class="icon-box"><img src="assets/mobile-icons/superrasp-card-new.png" alt="Logo de SuperRASP" width="46" height="46" loading="lazy" decoding="async"></div><span>SuperRASP</span></a></div>
+            <div class="mobile-icon"><a href="https://dcg0.github.io/El-laboratorio/dcbot.html" target="_blank" rel="noopener noreferrer"><div class="icon-box"><img src="assets/mobile-icons/dcbot-hero.png" alt="Logo de DCBot" width="46" height="46" loading="lazy" decoding="async"></div><span>DCBot</span></a></div>
+            <div class="mobile-icon"><a href="https://dcos.io/" target="_blank" rel="noopener noreferrer"><div class="icon-box"><img src="assets/mobile-icons/dcos-hero.png" alt="Logo de DCos" width="46" height="46" loading="lazy" decoding="async"></div><span>DCos</span></a></div>
 
-            <div class="mobile-icon"><a href="#"><div class="icon-box">🧠</div><span>Lucy IA</span></a></div>
-            <div class="mobile-icon"><a href="#"><div class="icon-box">🖨️</div><span>3DC</span></a></div>
-            <div class="mobile-icon"><a href="#"><div class="icon-box">🎮</div><span>PokeGame</span></a></div>
-            <div class="mobile-icon"><a href="#"><div class="icon-box">🌍</div><span>PLANeT</span></a></div>
+            <div class="mobile-icon"><a href="https://dcg62572-svg.github.io/lucy/" target="_blank" rel="noopener noreferrer"><div class="icon-box"><img src="assets/mobile-icons/app-06.png" alt="Logo de Lucy IA" width="46" height="46" loading="lazy" decoding="async"></div><span>Lucy IA</span></a></div>
+            <div class="mobile-icon"><a href="https://dcg62572-svg.github.io/3DC/" target="_blank" rel="noopener noreferrer"><div class="icon-box"><img src="assets/mobile-icons/3DC.jpg" alt="Logo de 3DC" width="46" height="46" loading="lazy" decoding="async"></div><span>3DC</span></a></div>
+            <div class="mobile-icon"><a href="https://dcg0.github.io/Pocketgame/" target="_blank" rel="noopener noreferrer"><div class="icon-box"><img src="assets/mobile-icons/poketgame-download-icon.png" alt="Logo de PokeGame" width="46" height="46" loading="lazy" decoding="async"></div><span>PokeGame</span></a></div>
+            <div class="mobile-icon"><a href="https://github.com/dcg022dc-prog/ojoDC" target="_blank" rel="noopener noreferrer"><div class="icon-box"><img src="assets/mobile-icons/decimo.png" alt="Logo de PLANeT-DC" width="46" height="46" loading="lazy" decoding="async"></div><span>PLANeT</span></a></div>
         </div>
 
         <!-- Dock inferior -->
