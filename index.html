@@ -65,6 +65,38 @@
             text-decoration: none;
         }
 
+        .projects-top-link {
+            position: fixed;
+            top: 4px;
+            left: 10px;
+            z-index: 1200;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 3px 10px 3px 4px;
+            border: 1px solid rgba(255,255,255,0.38);
+            border-radius: 9px;
+            background: rgba(15,23,42,0.78);
+            box-shadow: 0 3px 10px rgba(0,0,0,0.3);
+            backdrop-filter: blur(10px);
+            color: #f8fbff;
+            font-size: 12px;
+            font-weight: 600;
+            line-height: 1;
+            text-decoration: none;
+        }
+        .projects-top-link img {
+            display: block;
+            width: 32px;
+            height: 32px;
+            object-fit: contain;
+            border-radius: 5px;
+            background: #fff;
+        }
+        .projects-top-link:hover { background: rgba(37,99,235,0.9); }
+        .projects-top-link:focus-visible { outline: 2px solid #93c5fd; outline-offset: 2px; }
+        .projects-top-link, .projects-top-link * { cursor: pointer; }
+
         .taskbar {
             position: fixed;
             bottom: 0;
@@ -147,10 +179,20 @@
         /* ========== ESTILO MÓVIL ========== */
         .mobile-container { display: none; width: 100%; height: 100vh; padding: 16px; }
         .mobile-statusbar {
-            position: fixed; top: 0; left: 0; width: 100%; height: 28px;
+            position: fixed; top: 0; left: 0; width: 100%; height: 44px;
             background: rgba(0,0,0,0.15); color: white; font-size: 12px;
             display: flex; justify-content: space-between; align-items: center;
-            padding: 0 20px; z-index: 100;
+            gap: 8px; padding: 0 12px; z-index: 100;
+        }
+        .mobile-statusbar .projects-top-link {
+            position: static;
+            z-index: auto;
+            gap: 6px;
+            padding: 2px 6px 2px 2px;
+            border-color: rgba(255,255,255,0.32);
+            border-radius: 8px;
+            box-shadow: none;
+            font-size: 11px;
         }
         .mobile-grid {
             margin-top: 40px;
@@ -181,7 +223,7 @@
         }
         .mobile-note {
             background: #fef08a; color: #1e293b; padding: 12px; border-radius: 8px;
-            font-size: 12px; margin-bottom: 20px; box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+            font-size: 12px; margin: 28px 0 20px; box-shadow: 0 2px 10px rgba(0,0,0,0.2);
         }
 
         /* ========== DETECCIÓN AUTOMÁTICA ========== */
@@ -199,6 +241,10 @@
 
     <!-- ====================== ESCRITORIO PC ====================== -->
     <div class="desktop-view">
+        <a class="projects-top-link" href="https://dcg0.github.io/Escritorio-DC/" target="_blank" rel="noopener noreferrer" aria-label="Abrir Escritorio DC en versión PC">
+            <span>Proyectos</span>
+            <img src="assets/device-icons/pc.webp" alt="">
+        </a>
         <!-- NOTIFICACIÓN DE BIENVENIDA -->
         <div class="sticky-note" role="status" aria-live="polite">
             <strong>Bienvenido al Escritorio DC</strong>
@@ -207,22 +253,22 @@
             Hecho en México
         </div>
 
-        <div class="desktop-icon" style="top: 30px; left: 30px;">
+        <div class="desktop-icon" style="top: 48px; left: 30px;">
             <a href="https://dcg0.github.io/El-laboratorio/" target="_blank" rel="noopener noreferrer" aria-label="Abrir El Laboratorio">
                 <div class="icon-box"><img src="assets/desktop-icons/icono.png" alt=""></div>El Laboratorio
             </a>
         </div>
-        <div class="desktop-icon" style="top: 30px; left: 130px;">
+        <div class="desktop-icon" style="top: 48px; left: 130px;">
             <a href="https://dc-linux-os.macaly.app/#ediciones" target="_blank" rel="noopener noreferrer" aria-label="Abrir DC Linux">
                 <div class="icon-box"><img src="assets/desktop-icons/catorceavo.png" alt=""></div>DC Linux
             </a>
         </div>
-        <div class="desktop-icon" style="top: 30px; left: 230px;">
+        <div class="desktop-icon" style="top: 48px; left: 230px;">
             <a href="https://dcg0.github.io/El-laboratorio/dctuner.html" target="_blank" rel="noopener noreferrer" aria-label="Abrir DCTunerStudio">
                 <div class="icon-box"><img src="assets/desktop-icons/18.png" alt=""></div>DCTunerStudio
             </a>
         </div>
-        <div class="desktop-icon" style="top: 30px; left: 330px;">
+        <div class="desktop-icon" style="top: 48px; left: 330px;">
             <a href="https://dcg0.github.io/El-laboratorio/dcscanner.html" target="_blank" rel="noopener noreferrer" aria-label="Abrir DCScanner">
                 <div class="icon-box"><img src="assets/desktop-icons/16.png" alt=""></div>DCScanner
             </a>
@@ -345,6 +391,10 @@
     <div class="mobile-container">
         <!-- Barra de estado -->
         <div class="mobile-statusbar">
+            <a class="projects-top-link" href="https://dcg0.github.io/Escritorio-DC/" target="_blank" rel="noopener noreferrer" aria-label="Abrir Escritorio DC en versión móvil">
+                <span>Proyectos</span>
+                <img src="assets/device-icons/mobile.webp" alt="">
+            </a>
             <span>DC Laboratory</span>
             <span id="clockMobile">00:00</span>
         </div>
