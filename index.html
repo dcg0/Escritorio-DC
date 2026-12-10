@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Escritorio DC — Laboratorio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            cursor: default;
+            user-select: none;
+        }
+
+        body {
+            background: url('fondo.png') no-repeat center center fixed;
+            background-size: cover;
+            min-height: 100vh;
+            overflow: hidden;
+            font-family: 'Segoe UI', Roboto, sans-serif;
+        }
+
+        /* ========== ESTILO ESCRITORIO (PC) ========== */
+        .desktop-icon {
+            position: absolute;
+            width: 90px;
+            text-align: center;
+            color: white;
+            font-size: 12px;
+            padding: 8px;
+            text-shadow: 0 1px 4px rgba(0,0,0,0.8);
+            transition: all 0.15s ease;
+        }
+        .desktop-icon:hover {
+            background: rgba(255,255,255,0.18);
+            border: 1px solid rgba(255,255,255,0.4);
+            border-radius: 4px;
+        }
+        .icon-box {
+            font-size: 40px;
+            margin-bottom: 6px;
+        }
+        .desktop-icon a, .mobile-icon a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .taskbar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 48px;
+            background: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(12px);
+            display: flex;
+            align-items: center;
+            padding: 0 8px;
+            z-index: 999;
+        }
+        .start-button {
+            width: 40px;
+            height: 40px;
+            background: #2563eb;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 18px;
+            margin-right: 12px;
+            cursor: pointer;
+        }
+        .task-app { color: white; padding: 4px 10px; font-size: 12px; }
+        .clock { margin-left: auto; color: white; font-size: 13px; padding-right: 16px; }
+
+        .start-menu {
+            position: fixed;
+            bottom: 52px;
+            left: 6px;
+            width: 340px;
+            max-height: 460px;
+            background: rgba(15, 23, 42, 0.92);
+            backdrop-filter: blur(14px);
+            border-radius: 12px;
+            color: white;
+            padding: 16px;
+            display: none;
+            z-index: 998;
+            overflow-y: auto;
+        }
+        .start-menu h4 { margin-bottom: 12px; color: #60a5fa; }
+        .start-item { padding: 6px 8px; font-size: 13px; border-radius: 4px; transition: 0.12s; }
+        .start-item:hover { background: rgba(255,255,255,0.12); }
+
+        .sticky-note {
+            position: absolute;
+            top: 40px;
+            right: 60px;
+            width: 230px;
+            min-height: 150px;
+            background: #fef08a;
+            color: #1e293b;
+            padding: 16px;
+            font-size: 13px;
+            line-height: 1.5;
+            border-radius: 2px;
+            box-shadow: 5px 5px 15px rgba(0,0,0,0.35);
+        }
+        .sticky-note strong { display: block; margin-bottom: 8px; }
+
+        /* ========== ESTILO MÓVIL ========== */
+        .mobile-container { display: none; width: 100%; height: 100vh; padding: 16px; }
+        .mobile-statusbar {
+            position: fixed; top: 0; left: 0; width: 100%; height: 28px;
+            background: rgba(0,0,0,0.15); color: white; font-size: 12px;
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 0 20px; z-index: 100;
+        }
+        .mobile-grid {
+            margin-top: 40px;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            padding-bottom: 80px;
+        }
+        .mobile-icon {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: white;
+            font-size: 11px;
+            text-align: center;
+            text-shadow: 0 1px 3px rgba(0,0,0,0.8);
+        }
+        .mobile-icon .icon-box { font-size: 32px; margin-bottom: 4px; }
+        .mobile-dock {
+            position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%);
+            background: rgba(255,255,255,0.15); backdrop-filter: blur(20px);
+            border-radius: 30px; padding: 12px 24px; display: flex; gap: 20px; z-index: 100;
+        }
+        .mobile-note {
+            background: #fef08a; color: #1e293b; padding: 12px; border-radius: 8px;
+            font-size: 12px; margin-bottom: 20px; box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+
+        /* ========== DETECCIÓN AUTOMÁTICA ========== */
+        @media (max-width: 768px) {
+            .desktop-view { display: none !important; }
+            .mobile-container { display: block !important; }
+        }
+        @media (min-width: 769px) {
+            .mobile-container { display: none !important; }
+            .desktop-view { display: block !important; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ====================== ESCRITORIO PC ====================== -->
+    <div class="desktop-view">
+        <!-- NOTA ADHESIVA -->
+        <div class="sticky-note">
+            <strong>📌 Bienvenido al Escritorio DC</strong>
+            Ideas que se vuelven sistema.<br>
+            Software, telemetría, ECU, IA y automatización.<br><br>
+            🚀 Hecho en México
+        </div>
+
+        <!-- FILA 1 -->
+        <div class="desktop-icon" style="top: 30px; left: 30px;">
+            <a href="https://dcg0.github.io/El-laboratorio/" target="_blank">
+                <div class="icon-box">🏠</div>El Laboratorio
+            </a>
+        </div>
+        <div class="desktop-icon" style="top: 30px; left: 130px;">
+            <a href="#"><div class="icon-box">💻</div>DC Linux</a>
+        </div>
+        <div class="desktop-icon" style="top: 30px; left: 230px;">
+            <a href="#"><div class="icon-box">📊</div>DCTunerStudio</a>
+        </div>
+        <div class="desktop-icon" style="top: 30px; left: 330px;">
+            <a href="#"><div class="icon-box">🔍</div>DCScanner</a>
+        </div>
+
+        <!-- FILA 2 -->
+        <div class="desktop-icon" style="top: 140px; left: 30px;">
+            <a href="#"><div class="icon-box">🔌</div>DC-ELM327</a>
+        </div>
+        <div class="desktop-icon" style="top: 140px; left: 130px;">
+            <a href="#"><div class="icon-box">🔴</div>DC Studio Red</a>
+        </div>
+        <div class="desktop-icon" style="top: 140px; left: 230px;">
+            <a href="#"><div class="icon-box">🔵</div>DC Studio Blue</a>
+        </div>
+        <div class="desktop-icon" style="top: 140px; left: 330px;">
+            <a href="#"><div class="icon-box">🏭</div>ROJO Taller</a>
+        </div>
+
+        <!-- FILA 3 -->
+        <div class="desktop-icon" style="top: 250px; left: 30px;">
+            <a href="#"><div class="icon-box">⚙️</div>S.I.D.C.</a>
+        </div>
+        <div class="desktop-icon" style="top: 250px; left: 130px;">
+            <a href="#"><div class="icon-box">⚡</div>AlternaDC</a>
+        </div>
+        <div class="desktop-icon" style="top: 250px; left: 230px;">
+            <a href="#"><div class="icon-box">🛰️</div>DCSGPS</a>
+        </div>
+        <div class="desktop-icon" style="top: 250px; left: 330px;">
+            <a href="#"><div class="icon-box">🤖</div>DCESP32</a>
+        </div>
+
+        <!-- FILA 4 -->
+        <div class="desktop-icon" style="top: 360px; left: 30px;">
+            <a href="#"><div class="icon-box">📋</div>DCAdmin</a>
+        </div>
+        <div class="desktop-icon" style="top: 360px; left: 130px;">
+            <a href="#"><div class="icon-box">☁️</div>SuperRASP</a>
+        </div>
+        <div class="desktop-icon" style="top: 360px; left: 230px;">
+            <a href="#"><div class="icon-box">💬</div>DCBot</a>
+        </div>
+        <div class="desktop-icon" style="top: 360px; left: 330px;">
+            <a href="#"><div class="icon-box">🏗️</div>DCos</a>
+        </div>
+
+        <!-- FILA 5 -->
+        <div class="desktop-icon" style="top: 470px; left: 30px;">
+            <a href="#"><div class="icon-box">🧠</div>Lucy IA</a>
+        </div>
+        <div class="desktop-icon" style="top: 470px; left: 130px;">
+            <a href="#"><div class="icon-box">🖨️</div>3DC</a>
+        </div>
+        <div class="desktop-icon" style="top: 470px; left: 230px;">
+            <a href="#"><div class="icon-box">🎮</div>POKETGAME</a>
+        </div>
+        <div class="desktop-icon" style="top: 470px; left: 330px;">
+            <a href="#"><div class="icon-box">🌍</div>PLANeT-DC</a>
+        </div>
+
+        <!-- MENÚ DE INICIO -->
+        <div class="start-menu" id="startMenu">
+            <h4>🚀 Aplicaciones</h4>
+            <div class="start-item"><a href="https://dcg0.github.io/El-laboratorio/" target="_blank">🏠 El Laboratorio</a></div>
+            <div class="start-item"><a href="#">💻 DC Linux</a></div>
+            <div class="start-item"><a href="#">📊 DCTuner Studio</a></div>
+            <div class="start-item"><a href="#">🔍 DC Scanner</a></div>
+            <div class="start-item"><a href="#">🔌 DC-ELM327</a></div>
+            <div class="start-item"><a href="#">🔴 DC Studio Red</a></div>
+            <div class="start-item"><a href="#">🔵 DC Studio Blue</a></div>
+            <div class="start-item"><a href="#">🏭 ROJO Taller</a></div>
+            <div class="start-item"><a href="#">⚙️ S.I.D.C.</a></div>
+            <div class="start-item"><a href="#">⚡ AlternaDC</a></div>
+            <div class="start-item"><a href="#">🛰️ DCSGPS</a></div>
+            <div class="start-item"><a href="#">🤖 DCESP32</a></div>
+            <div class="start-item"><a href="#">📋 DCAdmin</a></div>
+            <div class="start-item"><a href="#">☁️ SuperRASP</a></div>
+            <div class="start-item"><a href="#">💬 DCBot</a></div>
+            <div class="start-item"><a href="#">🏗️ DCos</a></div>
+            <div class="start-item"><a href="#">🧠 Lucy IA</a></div>
+            <div class="start-item"><a href="#">🖨️ 3DC</a></div>
+            <div class="start-item"><a href="#">🎮 POKETGAME</a></div>
+            <div class="start-item"><a href="#">🌍 PLANeT-DC</a></div>
+        </div>
+
+        <!-- BARRA DE TAREAS -->
+        <div class="taskbar">
+            <div class="start-button" onclick="toggleStartMenu()">⊞</div>
+            <span class="task-app">Escritorio DC</span>
+            <div class="clock" id="clockPC"></div>
+        </div>
+    </div>
+
+    <!-- ====================== VERSIÓN MÓVIL ====================== -->
+    <div class="mobile-container">
+        <!-- Barra de estado -->
+        <div class="mobile-statusbar">
+            <span>DC Laboratory</span>
+            <span id="clockMobile">00:00</span>
+        </div>
+
+        <!-- Nota -->
+        <div class="mobile-note">
+            📌 <strong>Bienvenido</strong><br>
+            Ideas que se vuelven sistema. 🚀 Hecho en México
+        </div>
+
+        <!-- Cuadrícula de apps -->
+        <div class="mobile-grid">
+            <div class="mobile-icon"><a href="https://dcg0.github.io/El-laboratorio/" target="_blank"><div class="icon-box">🏠</div><span>Laboratorio</span></a></div>
+            <div class="mobile-icon"><a href="#"><div class="icon-box">💻</div><span>DC Linux</span></a></div>
+            <div class="mobile-icon"><a href="#"><div class="icon-box">📊</div><span>TunerStudio</span></a></div>
+            <div class="mobile-icon"><a href="#"><div class="icon-box">🔍</div><span>Scanner</span></a></div>
+
+            <div class="mobile-icon"><a href="#"><div class="icon-box">🔌</div><span>ELM327</span></a></div>
+            <div class="mobile-icon"><a href="#"><div class="icon-box">🔴</div><span>Studio Red</span></a></div>
+            <div class="mobile-icon"><a href="#"><div class="icon-box">🔵</div><span>Studio Blue</span></a></div>
+            <div class="mobile-icon"><a href="#"><div class="icon-box">🏭</div><span>ROJO</span></a></div>
+
+            <div class="mobile-icon"><a href="#"><div class="icon-box">⚙️</div><span>SIDC</span></a></div>
+            <div class="mobile-icon"><a href="#"><div class="icon-box">⚡</div><span>AlternaDC</span></a></div>
+            <div class="mobile-icon"><a href="#"><div class="icon-box">🛰️</div><span>DCSGPS</span></a></div>
+            <div class="mobile-icon"><a href="#"><div class="icon-box">🤖</div><span>ESP32</span></a></div>
+
+            <div class="mobile-icon"><a href="#"><div class="icon-box">📋</div><span>DCAdmin</span></a></div>
+            <div class="mobile-icon"><a href="#"><div class="icon-box">☁️</div><span>SuperRASP</span></a></div>
+            <div class="mobile-icon"><a href="#"><div class="icon-box">💬</div><span>DCBot</span></a></div>
+            <div class="mobile-icon"><a href="#"><div class="icon-box">🏗️</div><span>DCos</span></a></div>
+
+            <div class="mobile-icon"><a href="#"><div class="icon-box">🧠</div><span>Lucy IA</span></a></div>
+            <div class="mobile-icon"><a href="#"><div class="icon-box">🖨️</div><span>3DC</span></a></div>
+            <div class="mobile-icon"><a href="#"><div class="icon-box">🎮</div><span>PokeGame</span></a></div>
+            <div class="mobile-icon"><a href="#"><div class="icon-box">🌍</div><span>PLANeT</span></a></div>
+        </div>
+
+        <!-- Dock inferior -->
+        <div class="mobile-dock">
+            <div class="mobile-icon"><a href="https://dcg0.github.io/El-laboratorio/" target="_blank"><div class="icon-box">🏠</div></a></div>
+            <div class="mobile-icon"><a href="#"><div class="icon-box">📧</div></a></div>
+            <div class="mobile-icon"><a href="#"><div class="icon-box">🌐</div></a></div>
+            <div class="mobile-icon"><a href="#"><div class="icon-box">⚙️</div></a></div>
+        </div>
+    </div>
+
+    <script>
+        // Reloj para ambas versiones
+        function updateClock() {
+            const now = new Date();
+            const time = now.toLocaleTimeString('es-MX', { hour: '2-digit', minute: '2-digit' });
+            const pcClock = document.getElementById('clockPC');
+            const mobileClock = document.getElementById('clockMobile');
+            if (pcClock) pcClock.textContent = time;
+            if (mobileClock) mobileClock.textContent = time;
+        }
+        updateClock();
+        setInterval(updateClock, 60000);
+
+        // Menú inicio solo en PC
+        function toggleStartMenu() {
+            const menu = document.getElementById('startMenu');
+            menu.style.display = menu.style.display === 'block' ? 'none' : 'block';
+        }
+
+        // Cerrar menú al hacer clic fuera
+        document.addEventListener('click',
