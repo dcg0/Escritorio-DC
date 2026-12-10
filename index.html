@@ -122,6 +122,14 @@
             font-size: 18px;
             margin-right: 12px;
             cursor: pointer;
+            border: 0;
+            padding: 0;
+        }
+        .start-button img {
+            display: block;
+            width: 36px;
+            height: 36px;
+            object-fit: contain;
         }
         .task-app { color: white; padding: 4px 10px; font-size: 12px; }
         .clock { margin-left: auto; color: white; font-size: 13px; padding-right: 16px; }
@@ -220,6 +228,10 @@
             position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%);
             background: rgba(255,255,255,0.15); backdrop-filter: blur(20px);
             border-radius: 30px; padding: 12px 24px; display: flex; gap: 20px; z-index: 100;
+        }
+        .mobile-dock .mobile-icon .icon-box { margin-bottom: 0; }
+        .mobile-dock .mobile-icon .icon-box img {
+            display: block; width: 40px; height: 40px; object-fit: contain;
         }
         .mobile-note {
             background: #fef08a; color: #1e293b; padding: 12px; border-radius: 8px;
@@ -381,7 +393,9 @@
 
         <!-- BARRA DE TAREAS -->
         <div class="taskbar">
-            <div class="start-button" onclick="toggleStartMenu()">⊞</div>
+            <button class="start-button" type="button" onclick="toggleStartMenu()" aria-label="Abrir el menú de inicio">
+                <img src="assets/device-icons/desktop-taskbar.webp" alt="">
+            </button>
             <span class="task-app">Escritorio DC</span>
             <div class="clock" id="clockPC"></div>
         </div>
@@ -435,10 +449,11 @@
 
         <!-- Dock inferior -->
         <div class="mobile-dock">
-            <div class="mobile-icon"><a href="https://dcg0.github.io/El-laboratorio/" target="_blank"><div class="icon-box">🏠</div></a></div>
-            <div class="mobile-icon"><a href="#"><div class="icon-box">📧</div></a></div>
-            <div class="mobile-icon"><a href="#"><div class="icon-box">🌐</div></a></div>
-            <div class="mobile-icon"><a href="#"><div class="icon-box">⚙️</div></a></div>
+            <div class="mobile-icon">
+                <a href="https://dcg0.github.io/El-laboratorio/" target="_blank" rel="noopener noreferrer" aria-label="Abrir El Laboratorio">
+                    <div class="icon-box"><img src="assets/device-icons/mobile-taskbar.webp" alt="" width="40" height="40" loading="lazy" decoding="async"></div>
+                </a>
+            </div>
         </div>
     </div>
 
