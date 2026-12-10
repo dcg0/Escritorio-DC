@@ -41,6 +41,25 @@
             font-size: 40px;
             margin-bottom: 6px;
         }
+        .desktop-view .desktop-icon .icon-box {
+            width: 56px;
+            height: 56px;
+            margin: 0 auto 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .desktop-view .desktop-icon .icon-box img {
+            display: block;
+            width: 54px;
+            height: 54px;
+            object-fit: contain;
+            padding: 2px;
+            border: 1px solid rgba(255,255,255,0.72);
+            border-radius: 0;
+            background: rgba(15,23,42,0.78);
+            box-shadow: 0 3px 9px rgba(0,0,0,0.42);
+        }
         .desktop-icon a, .mobile-icon a {
             color: inherit;
             text-decoration: none;
@@ -92,23 +111,38 @@
         }
         .start-menu h4 { margin-bottom: 12px; color: #60a5fa; }
         .start-item { padding: 6px 8px; font-size: 13px; border-radius: 4px; transition: 0.12s; }
+        .start-item a { display: flex; align-items: center; gap: 9px; color: inherit; text-decoration: none; }
+        .start-item img { width: 24px; height: 24px; padding: 1px; object-fit: contain; border: 1px solid rgba(255,255,255,0.65); border-radius: 0; background: rgba(15,23,42,0.78); }
         .start-item:hover { background: rgba(255,255,255,0.12); }
 
         .sticky-note {
             position: absolute;
-            top: 40px;
-            right: 60px;
-            width: 230px;
-            min-height: 150px;
-            background: #fef08a;
-            color: #1e293b;
+            top: 30px;
+            right: 30px;
+            width: 320px;
+            min-height: 0;
+            background: rgba(16, 53, 95, 0.78);
+            color: #f8fbff;
             padding: 16px;
             font-size: 13px;
             line-height: 1.5;
-            border-radius: 2px;
-            box-shadow: 5px 5px 15px rgba(0,0,0,0.35);
+            border: 1px solid rgba(147, 197, 253, 0.48);
+            border-radius: 12px;
+            box-shadow: 0 12px 32px rgba(0,0,0,0.30);
+            backdrop-filter: blur(14px);
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+            transition: opacity 0.35s ease, transform 0.35s ease, visibility 0s linear;
         }
-        .sticky-note strong { display: block; margin-bottom: 8px; }
+        .sticky-note strong { display: block; margin-bottom: 8px; color: #bfdbfe; }
+        .sticky-note.is-hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            transform: translateY(-10px);
+            transition: opacity 0.35s ease, transform 0.35s ease, visibility 0s linear 0.35s;
+        }
 
         /* ========== ESTILO MÓVIL ========== */
         .mobile-container { display: none; width: 100%; height: 100vh; padding: 16px; }
@@ -165,109 +199,138 @@
 
     <!-- ====================== ESCRITORIO PC ====================== -->
     <div class="desktop-view">
-        <!-- NOTA ADHESIVA -->
-        <div class="sticky-note">
-            <strong>📌 Bienvenido al Escritorio DC</strong>
+        <!-- NOTIFICACIÓN DE BIENVENIDA -->
+        <div class="sticky-note" role="status" aria-live="polite">
+            <strong>Bienvenido al Escritorio DC</strong>
             Ideas que se vuelven sistema.<br>
             Software, telemetría, ECU, IA y automatización.<br><br>
-            🚀 Hecho en México
+            Hecho en México
         </div>
 
-        <!-- FILA 1 -->
         <div class="desktop-icon" style="top: 30px; left: 30px;">
-            <a href="https://dcg0.github.io/El-laboratorio/" target="_blank">
-                <div class="icon-box">🏠</div>El Laboratorio
+            <a href="https://dcg0.github.io/El-laboratorio/" target="_blank" rel="noopener noreferrer" aria-label="Abrir El Laboratorio">
+                <div class="icon-box"><img src="assets/desktop-icons/icono.png" alt=""></div>El Laboratorio
             </a>
         </div>
         <div class="desktop-icon" style="top: 30px; left: 130px;">
-            <a href="#"><div class="icon-box">💻</div>DC Linux</a>
+            <a href="https://dc-linux-os.macaly.app/#ediciones" target="_blank" rel="noopener noreferrer" aria-label="Abrir DC Linux">
+                <div class="icon-box"><img src="assets/desktop-icons/catorceavo.png" alt=""></div>DC Linux
+            </a>
         </div>
         <div class="desktop-icon" style="top: 30px; left: 230px;">
-            <a href="#"><div class="icon-box">📊</div>DCTunerStudio</a>
+            <a href="https://dcg0.github.io/El-laboratorio/dctuner.html" target="_blank" rel="noopener noreferrer" aria-label="Abrir DCTunerStudio">
+                <div class="icon-box"><img src="assets/desktop-icons/18.png" alt=""></div>DCTunerStudio
+            </a>
         </div>
         <div class="desktop-icon" style="top: 30px; left: 330px;">
-            <a href="#"><div class="icon-box">🔍</div>DCScanner</a>
+            <a href="https://dcg0.github.io/El-laboratorio/dcscanner.html" target="_blank" rel="noopener noreferrer" aria-label="Abrir DCScanner">
+                <div class="icon-box"><img src="assets/desktop-icons/16.png" alt=""></div>DCScanner
+            </a>
         </div>
-
-        <!-- FILA 2 -->
         <div class="desktop-icon" style="top: 140px; left: 30px;">
-            <a href="#"><div class="icon-box">🔌</div>DC-ELM327</a>
+            <a href="https://dcg0.github.io/El-laboratorio/dcelm327.html" target="_blank" rel="noopener noreferrer" aria-label="Abrir DC-ELM327">
+                <div class="icon-box"><img src="assets/desktop-icons/app-03.png" alt=""></div>DC-ELM327
+            </a>
         </div>
         <div class="desktop-icon" style="top: 140px; left: 130px;">
-            <a href="#"><div class="icon-box">🔴</div>DC Studio Red</a>
+            <a href="https://dcg0.github.io/El-laboratorio/dctuner-red-edition.html" target="_blank" rel="noopener noreferrer" aria-label="Abrir DC Studio Red">
+                <div class="icon-box"><img src="assets/desktop-icons/treceavo.png" alt=""></div>DC Studio Red
+            </a>
         </div>
         <div class="desktop-icon" style="top: 140px; left: 230px;">
-            <a href="#"><div class="icon-box">🔵</div>DC Studio Blue</a>
+            <a href="https://dcg0.github.io/DC-tuner-studio-site/" target="_blank" rel="noopener noreferrer" aria-label="Abrir DC Studio Blue">
+                <div class="icon-box"><img src="assets/desktop-icons/dc-tuner-site-icon.webp" alt=""></div>DC Studio Blue
+            </a>
         </div>
         <div class="desktop-icon" style="top: 140px; left: 330px;">
-            <a href="#"><div class="icon-box">🏭</div>ROJO Taller</a>
+            <a href="https://rojo-taller.github.io/ROJO/" target="_blank" rel="noopener noreferrer" aria-label="Abrir ROJO Taller">
+                <div class="icon-box"><img src="assets/desktop-icons/rojo-logo-drive.png" alt=""></div>ROJO Taller
+            </a>
         </div>
-
-        <!-- FILA 3 -->
         <div class="desktop-icon" style="top: 250px; left: 30px;">
-            <a href="#"><div class="icon-box">⚙️</div>S.I.D.C.</a>
+            <a href="https://suministrosintegralesdc.github.io/SolucionesintegralesDC/" target="_blank" rel="noopener noreferrer" aria-label="Abrir S.I.D.C.">
+                <div class="icon-box"><img src="assets/desktop-icons/sidc-logo-corporativo.jpg" alt=""></div>S.I.D.C.
+            </a>
         </div>
         <div class="desktop-icon" style="top: 250px; left: 130px;">
-            <a href="#"><div class="icon-box">⚡</div>AlternaDC</a>
+            <a href="https://dcg0.github.io/El-laboratorio/alternadc.html" target="_blank" rel="noopener noreferrer" aria-label="Abrir AlternaDC">
+                <div class="icon-box"><img src="assets/desktop-icons/portada_alternadc.jpg" alt=""></div>AlternaDC
+            </a>
         </div>
         <div class="desktop-icon" style="top: 250px; left: 230px;">
-            <a href="#"><div class="icon-box">🛰️</div>DCSGPS</a>
+            <a href="https://dcg0.github.io/El-laboratorio/dcsgps.html" target="_blank" rel="noopener noreferrer" aria-label="Abrir DCSGPS">
+                <div class="icon-box"><img src="assets/desktop-icons/noveno.png" alt=""></div>DCSGPS
+            </a>
         </div>
         <div class="desktop-icon" style="top: 250px; left: 330px;">
-            <a href="#"><div class="icon-box">🤖</div>DCESP32</a>
+            <a href="https://dcg0.github.io/El-laboratorio/dcesp32.html" target="_blank" rel="noopener noreferrer" aria-label="Abrir DCESP32">
+                <div class="icon-box"><img src="assets/desktop-icons/quinceavo.png" alt=""></div>DCESP32
+            </a>
         </div>
-
-        <!-- FILA 4 -->
         <div class="desktop-icon" style="top: 360px; left: 30px;">
-            <a href="#"><div class="icon-box">📋</div>DCAdmin</a>
+            <a href="https://dcg0.github.io/El-laboratorio/admin.html" target="_blank" rel="noopener noreferrer" aria-label="Abrir DCAdmin">
+                <div class="icon-box"><img src="assets/desktop-icons/dcadmin-card-user.png" alt=""></div>DCAdmin
+            </a>
         </div>
         <div class="desktop-icon" style="top: 360px; left: 130px;">
-            <a href="#"><div class="icon-box">☁️</div>SuperRASP</a>
+            <a href="https://dcg0.github.io/El-laboratorio/superrasp.html" target="_blank" rel="noopener noreferrer" aria-label="Abrir SuperRASP">
+                <div class="icon-box"><img src="assets/desktop-icons/superrasp-card-new.png" alt=""></div>SuperRASP
+            </a>
         </div>
         <div class="desktop-icon" style="top: 360px; left: 230px;">
-            <a href="#"><div class="icon-box">💬</div>DCBot</a>
+            <a href="https://dcg0.github.io/El-laboratorio/dcbot.html" target="_blank" rel="noopener noreferrer" aria-label="Abrir DCBot">
+                <div class="icon-box"><img src="assets/desktop-icons/dcbot-hero.png" alt=""></div>DCBot
+            </a>
         </div>
         <div class="desktop-icon" style="top: 360px; left: 330px;">
-            <a href="#"><div class="icon-box">🏗️</div>DCos</a>
+            <a href="https://dcg0.github.io/DC-laboratory/dcos.html" target="_blank" rel="noopener noreferrer" aria-label="Abrir DCos">
+                <div class="icon-box"><img src="assets/desktop-icons/dcos-hero.png" alt=""></div>DCos
+            </a>
         </div>
-
-        <!-- FILA 5 -->
         <div class="desktop-icon" style="top: 470px; left: 30px;">
-            <a href="#"><div class="icon-box">🧠</div>Lucy IA</a>
+            <a href="https://dcg62572-svg.github.io/lucy/" target="_blank" rel="noopener noreferrer" aria-label="Abrir Lucy IA">
+                <div class="icon-box"><img src="assets/desktop-icons/app-06.png" alt=""></div>Lucy IA
+            </a>
         </div>
         <div class="desktop-icon" style="top: 470px; left: 130px;">
-            <a href="#"><div class="icon-box">🖨️</div>3DC</a>
+            <a href="https://dcg62572-svg.github.io/3DC/" target="_blank" rel="noopener noreferrer" aria-label="Abrir 3DC">
+                <div class="icon-box"><img src="assets/desktop-icons/3DC.jpg" alt=""></div>3DC
+            </a>
         </div>
         <div class="desktop-icon" style="top: 470px; left: 230px;">
-            <a href="#"><div class="icon-box">🎮</div>POKETGAME</a>
+            <a href="https://dcg0.github.io/Pocketgame/" target="_blank" rel="noopener noreferrer" aria-label="Abrir POKETGAME">
+                <div class="icon-box"><img src="assets/desktop-icons/poketgame-download-icon.png" alt=""></div>POKETGAME
+            </a>
         </div>
         <div class="desktop-icon" style="top: 470px; left: 330px;">
-            <a href="#"><div class="icon-box">🌍</div>PLANeT-DC</a>
+            <a href="https://github.com/dcg022dc-prog/ojoDC" target="_blank" rel="noopener noreferrer" aria-label="Abrir PLANeT-DC">
+                <div class="icon-box"><img src="assets/desktop-icons/decimo.png" alt=""></div>PLANeT-DC
+            </a>
         </div>
 
         <!-- MENÚ DE INICIO -->
         <div class="start-menu" id="startMenu">
             <h4>🚀 Aplicaciones</h4>
-            <div class="start-item"><a href="https://dcg0.github.io/El-laboratorio/" target="_blank">🏠 El Laboratorio</a></div>
-            <div class="start-item"><a href="#">💻 DC Linux</a></div>
-            <div class="start-item"><a href="#">📊 DCTuner Studio</a></div>
-            <div class="start-item"><a href="#">🔍 DC Scanner</a></div>
-            <div class="start-item"><a href="#">🔌 DC-ELM327</a></div>
-            <div class="start-item"><a href="#">🔴 DC Studio Red</a></div>
-            <div class="start-item"><a href="#">🔵 DC Studio Blue</a></div>
-            <div class="start-item"><a href="#">🏭 ROJO Taller</a></div>
-            <div class="start-item"><a href="#">⚙️ S.I.D.C.</a></div>
-            <div class="start-item"><a href="#">⚡ AlternaDC</a></div>
-            <div class="start-item"><a href="#">🛰️ DCSGPS</a></div>
-            <div class="start-item"><a href="#">🤖 DCESP32</a></div>
-            <div class="start-item"><a href="#">📋 DCAdmin</a></div>
-            <div class="start-item"><a href="#">☁️ SuperRASP</a></div>
-            <div class="start-item"><a href="#">💬 DCBot</a></div>
-            <div class="start-item"><a href="#">🏗️ DCos</a></div>
-            <div class="start-item"><a href="#">🧠 Lucy IA</a></div>
-            <div class="start-item"><a href="#">🖨️ 3DC</a></div>
-            <div class="start-item"><a href="#">🎮 POKETGAME</a></div>
-            <div class="start-item"><a href="#">🌍 PLANeT-DC</a></div>
+            <div class="start-item"><a href="https://dcg0.github.io/El-laboratorio/" target="_blank" rel="noopener noreferrer" aria-label="Abrir El Laboratorio"><img src="assets/desktop-icons/icono.png" alt="">El Laboratorio</a></div>
+            <div class="start-item"><a href="https://dc-linux-os.macaly.app/#ediciones" target="_blank" rel="noopener noreferrer" aria-label="Abrir DC Linux"><img src="assets/desktop-icons/catorceavo.png" alt="">DC Linux</a></div>
+            <div class="start-item"><a href="https://dcg0.github.io/El-laboratorio/dctuner.html" target="_blank" rel="noopener noreferrer" aria-label="Abrir DCTunerStudio"><img src="assets/desktop-icons/18.png" alt="">DCTunerStudio</a></div>
+            <div class="start-item"><a href="https://dcg0.github.io/El-laboratorio/dcscanner.html" target="_blank" rel="noopener noreferrer" aria-label="Abrir DCScanner"><img src="assets/desktop-icons/16.png" alt="">DCScanner</a></div>
+            <div class="start-item"><a href="https://dcg0.github.io/El-laboratorio/dcelm327.html" target="_blank" rel="noopener noreferrer" aria-label="Abrir DC-ELM327"><img src="assets/desktop-icons/app-03.png" alt="">DC-ELM327</a></div>
+            <div class="start-item"><a href="https://dcg0.github.io/El-laboratorio/dctuner-red-edition.html" target="_blank" rel="noopener noreferrer" aria-label="Abrir DC Studio Red"><img src="assets/desktop-icons/treceavo.png" alt="">DC Studio Red</a></div>
+            <div class="start-item"><a href="https://dcg0.github.io/DC-tuner-studio-site/" target="_blank" rel="noopener noreferrer" aria-label="Abrir DC Studio Blue"><img src="assets/desktop-icons/dc-tuner-site-icon.webp" alt="">DC Studio Blue</a></div>
+            <div class="start-item"><a href="https://rojo-taller.github.io/ROJO/" target="_blank" rel="noopener noreferrer" aria-label="Abrir ROJO Taller"><img src="assets/desktop-icons/rojo-logo-drive.png" alt="">ROJO Taller</a></div>
+            <div class="start-item"><a href="https://suministrosintegralesdc.github.io/SolucionesintegralesDC/" target="_blank" rel="noopener noreferrer" aria-label="Abrir S.I.D.C."><img src="assets/desktop-icons/sidc-logo-corporativo.jpg" alt="">S.I.D.C.</a></div>
+            <div class="start-item"><a href="https://dcg0.github.io/El-laboratorio/alternadc.html" target="_blank" rel="noopener noreferrer" aria-label="Abrir AlternaDC"><img src="assets/desktop-icons/portada_alternadc.jpg" alt="">AlternaDC</a></div>
+            <div class="start-item"><a href="https://dcg0.github.io/El-laboratorio/dcsgps.html" target="_blank" rel="noopener noreferrer" aria-label="Abrir DCSGPS"><img src="assets/desktop-icons/noveno.png" alt="">DCSGPS</a></div>
+            <div class="start-item"><a href="https://dcg0.github.io/El-laboratorio/dcesp32.html" target="_blank" rel="noopener noreferrer" aria-label="Abrir DCESP32"><img src="assets/desktop-icons/quinceavo.png" alt="">DCESP32</a></div>
+            <div class="start-item"><a href="https://dcg0.github.io/El-laboratorio/admin.html" target="_blank" rel="noopener noreferrer" aria-label="Abrir DCAdmin"><img src="assets/desktop-icons/dcadmin-card-user.png" alt="">DCAdmin</a></div>
+            <div class="start-item"><a href="https://dcg0.github.io/El-laboratorio/superrasp.html" target="_blank" rel="noopener noreferrer" aria-label="Abrir SuperRASP"><img src="assets/desktop-icons/superrasp-card-new.png" alt="">SuperRASP</a></div>
+            <div class="start-item"><a href="https://dcg0.github.io/El-laboratorio/dcbot.html" target="_blank" rel="noopener noreferrer" aria-label="Abrir DCBot"><img src="assets/desktop-icons/dcbot-hero.png" alt="">DCBot</a></div>
+            <div class="start-item"><a href="https://dcg0.github.io/DC-laboratory/dcos.html" target="_blank" rel="noopener noreferrer" aria-label="Abrir DCos"><img src="assets/desktop-icons/dcos-hero.png" alt="">DCos</a></div>
+            <div class="start-item"><a href="https://dcg62572-svg.github.io/lucy/" target="_blank" rel="noopener noreferrer" aria-label="Abrir Lucy IA"><img src="assets/desktop-icons/app-06.png" alt="">Lucy IA</a></div>
+            <div class="start-item"><a href="https://dcg62572-svg.github.io/3DC/" target="_blank" rel="noopener noreferrer" aria-label="Abrir 3DC"><img src="assets/desktop-icons/3DC.jpg" alt="">3DC</a></div>
+            <div class="start-item"><a href="https://dcg0.github.io/Pocketgame/" target="_blank" rel="noopener noreferrer" aria-label="Abrir POKETGAME"><img src="assets/desktop-icons/poketgame-download-icon.png" alt="">POKETGAME</a></div>
+            <div class="start-item"><a href="https://github.com/dcg022dc-prog/ojoDC" target="_blank" rel="noopener noreferrer" aria-label="Abrir PLANeT-DC"><img src="assets/desktop-icons/decimo.png" alt="">PLANeT-DC</a></div>
         </div>
 
         <!-- BARRA DE TAREAS -->
@@ -329,6 +392,30 @@
         </div>
     </div>
 
+    <script>
+        (() => {
+            const notification = document.querySelector('.desktop-view .sticky-note');
+            if (!notification || !window.matchMedia('(min-width: 769px)').matches) return;
+
+            const visibleDuration = 15000;
+            const hiddenDuration = 120000;
+
+            function scheduleNextAppearance() {
+                window.setTimeout(() => {
+                    notification.classList.remove('is-hidden');
+                    window.setTimeout(() => {
+                        notification.classList.add('is-hidden');
+                        scheduleNextAppearance();
+                    }, visibleDuration);
+                }, hiddenDuration);
+            }
+
+            window.setTimeout(() => {
+                notification.classList.add('is-hidden');
+                scheduleNextAppearance();
+            }, visibleDuration);
+        })();
+    </script>
     <script>
         // Reloj para ambas versiones
         function updateClock() {
